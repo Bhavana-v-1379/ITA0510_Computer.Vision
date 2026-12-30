@@ -1,0 +1,28 @@
+
+import cv2
+import numpy as np
+
+# Read the image
+path = r"C:\Users\Bhava\OneDrive\ドキュメント\ComputerVision_Lab\cv image.jpg"
+
+img = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
+
+# Check whether the image is loaded
+if img is None:
+    print("Error: Image not found!")
+
+else:
+    # Apply Gaussian Blur
+    blurred_img = cv2.GaussianBlur(img, (15, 15), 0)
+
+    # Display original and blurred images
+    cv2.imshow("Original Image", img)
+    cv2.imshow("Gaussian Blurred Image", blurred_img)
+
+    # Position images side by side
+    cv2.moveWindow("Original Image", 100, 100)
+    cv2.moveWindow("Gaussian Blurred Image", 750, 100)
+
+    # Wait for a key press and close windows
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
